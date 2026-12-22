@@ -1,18 +1,18 @@
 export default {
-    content: ['./src/**/*.{js,jsx,ts,tsx}'], // Adjust this to your project structure
-    theme: {
-      extend: {
-        keyframes: {
-          slideIn: {
-            '0%': { transform: 'translateY(-100%)', opacity: 0 },
-            '100%': { transform: 'translateY(0)', opacity: 1 },
-          },
-        },
-        animation: {
-          'slide-in': 'slideIn 1s ease-out',
-        },
+  content: ['./index.html', './src/**/*.{js,jsx,ts,tsx}'],
+  theme: {
+    extend: {
+      colors: {
+        paper: '#ECECEA',
+        ink: '#141414',
+        brand: '#F24E1E',
+      },
+      fontFamily: {
+        display: ['Archivo', 'Inter', 'system-ui', 'sans-serif'],
+        sans: ['Inter', 'system-ui', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
       },
     },
-    plugins: [],
-  };
-  
+  },
+  plugins: [],
+};

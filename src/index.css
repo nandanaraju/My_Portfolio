@@ -2,26 +2,37 @@
 @tailwind components;
 @tailwind utilities;
 
-* {
-  scroll-behavior: smooth;
-}
-
+html { scroll-behavior: smooth; }
 body {
-  background-color: #050510;
-  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: #ECECEA;
+  color: #141414;
+  font-family: 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+::selection { background: #F24E1E; color: #fff; }
+
+@layer components {
+  .display {
+    @apply font-display font-extrabold uppercase leading-[0.9] tracking-tight;
+  }
+  .section-title {
+    @apply display text-[clamp(2.75rem,9vw,7rem)];
+  }
+  .pill-dark {
+    @apply inline-flex items-center gap-2 rounded-md bg-ink px-5 py-3 text-sm font-semibold text-white transition hover:bg-brand;
+  }
+  .pill-outline {
+    @apply inline-flex items-center gap-2 rounded-md border border-ink px-5 py-3 text-sm font-semibold transition hover:bg-ink hover:text-white;
+  }
 }
 
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 6px;
+.reveal { opacity: 0; transform: translateY(32px); transition: opacity .7s ease, transform .7s ease; }
+.reveal.is-visible { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
 }
-::-webkit-scrollbar-track {
-  background: #050510;
-}
-::-webkit-scrollbar-thumb {
-  background: #f4b400;
-  border-radius: 3px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #a855f7;
-}
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
